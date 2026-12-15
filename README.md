@@ -9,20 +9,6 @@ Sistema web de gestión y trazabilidad del café en grano. Proyecto universitari
 - `PLAN.md`: fases de implementación.
 - [Informe de la fase 1](docs/fase-1.md) con los archivos, las versiones instaladas y los resultados de las pruebas.
 
-## Estado y alcance
-
-### Alcance entregado (MVP cerrado en la Fase 4, 14-dic-2026)
-
-Por decisión del usuario el MVP se entrega hasta la **Fase 4**. Incluye: portada, acceso con correo y contraseña, perfiles y roles (administrador, distribuidor, comprador), administración de usuarios e invitaciones, productores, lotes con su entrada inicial, evaluaciones de calidad, trazabilidad e **inventario** (saldos, ajustes y mermas justificados). **No incluye** catálogo, pedidos, reservas, despachos, pagos ni reportes (fases 5 y 6, no iniciadas): el comprador solo tiene un panel vacío.
-
-La concesión `UPDATE(updated_at)` sobre `coffee_lots` para `ct_ops` fue **confirmada por el usuario**. Para probar contra un proyecto Supabase propio: `supabase/migrations/` en orden (o el SQL consolidado que se genere con ellas), `.env.local` con las variables de más abajo y `CAFETRACK_PROTECTED_ACCESS=open`. **Con la compuerta abierta, S22 (verificación contra Supabase real) sigue sin ejecutarse**: ninguna fase está aceptada formalmente y el comportamiento real de Auth, PostgREST y las pantallas con sesión no está verificado. Usar solo un proyecto de pruebas con datos ficticios.
-La fase 1 prepara la aplicación. La portada en español muestra el recorrido de un lote y ofrece información del proyecto. Se puede usar sin una cuenta de Supabase.
-
-La fase 4 (inventario) está **implementada en local, pero no aceptada**: saldos físico, reservado, disponible, vendido y merma calculados en la base, ajustes y mermas justificados solo para administración, y las pantallas `/panel/inventario`. Misma situación que la fase 3: probada en un clúster PostgreSQL desechable y con Supabase simulado, con la compuerta cerrada ([diseño de la fase 4](docs/fase-4-diseno.md), migración `20261214000700`).
-
-La fase 3 (productores, lotes y calidad) está **implementada en local, pero no aceptada**. La base de datos (3.A) está probada en un clúster PostgreSQL desechable; las lecturas, acciones y pantallas (3.B y 3.C) están probadas con Supabase simulado y con la compuerta cerrada: [diseño de la fase 3](docs/fase-3-diseno.md) y migración `20261214000600`. Nada de esto se ha ejecutado contra Supabase alojado ni se ha visto en un navegador con una sesión real, porque el acceso protegido sigue cerrado (S22).
-
-La fase 2 está **en curso y no está aceptada**. Existen el esquema de PostgreSQL con RLS, sus pruebas locales y el código de acceso con correo y contraseña, pero el acceso protegido (`/acceso`, `/panel/**`, `/perfil`) permanece **cerrado**: falta la prueba S22 en un proyecto Supabase alojado de pruebas ([diseño](docs/fase-2-diseno.md), 6.1). Las operaciones comerciales pertenecen a las fases 3 a 6.
 
 ## Instalación reproducible
 
