@@ -1,0 +1,22 @@
+engineStrict: true
+strictPeerDependencies: true
+saveExact: true
+allowBuilds:
+  sharp: true
+minimumReleaseAgeStrict: true
+# Excepción acotada (14-dic-2026): versiones ya fijadas en pnpm-lock.yaml, publicadas hace menos de 24 h.
+# Retirar este bloque cuando cumplan la antigüedad mínima (a partir del 15-dic-2026 17:30 UTC).
+minimumReleaseAgeExclude:
+  - "@types/react@19.3.4"
+  - "typescript-eslint@8.76.0"
+  - "@typescript-eslint/eslint-plugin@8.76.0"
+  - "@typescript-eslint/parser@8.76.0"
+  - "@typescript-eslint/project-service@8.76.0"
+  - "@typescript-eslint/scope-manager@8.76.0"
+  - "@typescript-eslint/tsconfig-utils@8.76.0"
+  - "@typescript-eslint/type-utils@8.76.0"
+  - "@typescript-eslint/types@8.76.0"
+  - "@typescript-eslint/typescript-estree@8.76.0"
+  - "@typescript-eslint/utils@8.76.0"
+  - "@typescript-eslint/visitor-keys@8.76.0"
+  - "vite@8.4.3"

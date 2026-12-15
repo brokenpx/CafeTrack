@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --color-paper: #fffcf5;
+  --color-pine: #193f30;
+  --color-leaf: #376849;
+  --color-ink: #435249;
+  --color-earth: #92502c;
+  --color-mist: #e9efe3;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-pine);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-earth);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+.frame {
+  width: min(88%, 76rem);
+  margin-inline: auto;
+}
+
+.hero {
+  position: relative;
+  background: #fcf5e7;
+}
+
+.landscape {
+  position: relative;
+  aspect-ratio: 1.65;
+  margin-top: -2.5rem;
+  mask-image: linear-gradient(transparent, black 22%);
+}
+
+@media (min-width: 48rem) {
+  .landscape {
+    position: absolute;
+    inset: 0 0 0 auto;
+    margin: 0;
+    aspect-ratio: auto;
+    width: 64%;
+    mask-image: linear-gradient(to right, transparent 6%, black 37%);
+  }
+}
+
+@media (min-width: 100rem) {
+  .landscape {
+    width: calc(50% + 14rem);
+  }
+}
